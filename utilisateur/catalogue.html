@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documents | e-Services RDC</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html">e-Services administratifs · RDC</a><nav><a href="index.html">Accueil</a><a href="catalogue.html" class=on>Documents</a><a href="mes-demandes.html">Mes demandes</a><a href="profil.html">Profil</a><a href="connexion.html">Connexion</a></nav></header>
+<main>
+<h1>Documents</h1><input id="q" type="search" placeholder="Rechercher : attestation, acte…" aria-label="Rechercher"><br><div class="grid" id="g"></div>
+<section class="box"><h2>Attestation de résidence</h2><p>Elle sert à justifier le lieu où vous habitez. Préparez un justificatif de domicile lisible et à jour.</p></section><section class="box"><h2>Acte de naissance</h2><p>Il établit l’identité et la filiation d’une personne. La déclaration demandée doit correspondre aux informations de votre pièce d’identité.</p></section><section class="box"><h2>Certificat de bonne vie et mœurs</h2><p>Il est souvent demandé pour un dossier professionnel ou scolaire. Vérifiez auprès de l’organisme demandeur la durée de validité qu’il accepte.</p></section><section class="box"><h2>Questions fréquentes</h2><details><summary>Puis-je faire une demande depuis mon téléphone ?</summary><p>Oui, les pages s’adaptent aux petits écrans.</p></details><details><summary>Puis-je demander plusieurs documents ?</summary><p>Oui, créez une demande distincte pour chacun.</p></details><details><summary>Que faire si mes informations sont fausses ?</summary><p>Signalez-le à l’administration et attendez sa demande de complément avant d’envoyer une nouvelle pièce.</p></details></section>
+</main>
+<footer><div><section><h2>À propos</h2><p>e-Services administratifs RDC est une maquette de portail pour les démarches en ligne. Ce n’est pas un service officiel.</p></section><section><h2>Accès rapide</h2><ul><li><a href="catalogue.html">Documents</a></li><li><a href="mes-demandes.html">Mes demandes</a></li><li><a href="profil.html">Profil</a></li></ul></section><section><h2>Contact</h2><p>Adresse : [À CONFIRMER]<br>Téléphone : [+243 …]<br>E-mail : [À CONFIRMER]<br>Horaires : [À CONFIRMER]</p></section><section><h2>Informations utiles</h2><p>Paiements simulés. Aucun argent n’est débité. Conditions d’utilisation et politique de confidentialité à rédiger.</p></section></div><p>© 2026 e-Services RDC, démonstration</p></footer>
+<script src="app.js"></script>
+<script>g.innerHTML=Object.entries(DOCS).map(([k,d])=>`<section class="box"><h2>${d[0]}</h2><p>Pièce d’identité, ${d[1].toLowerCase()}<br>Frais : [À CONFIRMER]</p><a class="btn" href="detail.html?doc=${k}">Voir le détail</a></section>`).join("");q.oninput=()=>[...g.children].forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(q.value.toLowerCase()))</script>
+<script src="fx.js"></script>
+</body>
+</html>

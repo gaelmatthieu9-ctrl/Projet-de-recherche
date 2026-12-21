@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utilisateurs | e-Services RDC</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html">e-Services administratifs · RDC</a><nav><a href="index.html">Tableau de bord</a><a href="commandes.html">Commandes</a><a href="utilisateurs.html" class=on>Utilisateurs</a><a href="gestion.html">Gestion</a><a href="../utilisateur/connexion.html">Déconnexion</a></nav></header>
+<main>
+<h1>Utilisateurs et rôles</h1><div class="box"><table><thead><tr><th>Nom</th><th>E-mail</th><th>Rôle</th><th>État</th></tr></thead><tbody id="l"></tbody></table></div><h2>Ajouter ou modifier un compte</h2><p class="muted">Un e-mail déjà présent met à jour le compte.</p><form class="box" id="f" action=""><label>Nom<input type="text" required id="n"></label><label>E-mail<input type="email" required id="e"></label><label>Rôle<select id="r"><option>Agent</option><option>Superviseur</option><option>Resp. financier</option><option>Administrateur</option><option>Citoyen</option></select></label><label>État<select id="a"><option>Actif</option><option>Désactivé</option></select></label><button class="btn full">Enregistrer</button></form>
+<section class="box"><h2>Attribuer les rôles</h2><p>Donnez à chaque personne le rôle correspondant à sa mission et rien de plus. Limitez le nombre d’administrateurs.</p></section><section class="box"><h2>Départs et changements</h2><p>Désactivez sans attendre le compte d’une personne qui quitte le service et revoyez la liste régulièrement.</p></section><section class="box"><h2>Questions fréquentes</h2><details><summary>Pourquoi une commande n’apparaît-elle pas ?</summary><p>Seules les demandes payées (en simulation) et enregistrées dans ce navigateur sont listées.</p></details><details><summary>Quand un motif est-il obligatoire ?</summary><p>Pour demander un complément ou rejeter un dossier.</p></details><details><summary>Les accès sont-ils protégés ?</summary><p>Non, cette maquette n’a pas d’authentification réelle.</p></details></section>
+</main>
+<footer><div><section><h2>À propos</h2><p>e-Services administratifs RDC est une maquette de portail pour les démarches en ligne. Ce n’est pas un service officiel.</p></section><section><h2>Accès rapide</h2><ul><li><a href="commandes.html">Commandes</a></li><li><a href="utilisateurs.html">Utilisateurs</a></li><li><a href="gestion.html">Gestion</a></li></ul></section><section><h2>Contact</h2><p>Adresse : [À CONFIRMER]<br>Téléphone : [+243 …]<br>E-mail : [À CONFIRMER]<br>Horaires : [À CONFIRMER]</p></section><section><h2>Informations utiles</h2><p>Paiements simulés. Aucun argent n’est débité. Conditions d’utilisation et politique de confidentialité à rédiger.</p></section></div><p>© 2026 e-Services RDC, démonstration</p></footer>
+<script src="app.js"></script>
+<script>const row=(h,c)=>"<tr>"+c.map((x,i)=>`<td data-l="${h[i]}">${x}</td>`).join("")+"</tr>";let u=get("users",[["[Nom]","agent@exemple.com","Agent","Actif"],["[Nom]","superviseur@exemple.com","Superviseur","Actif"],["[Nom]","finance@exemple.com","Resp. financier","Actif"],["[Nom]","citoyen@exemple.com","Citoyen","Désactivé"]]);const show=()=>l.innerHTML=u.map(x=>row(["Nom","E-mail","Rôle","État"],x.map(esc))).join("");f.onsubmit=ev=>{ev.preventDefault();u=[...u.filter(x=>x[1]!=e.value),[n.value,e.value,r.value,a.value]];set("users",u);f.reset();show()};show()</script>
+<script src="fx.js"></script>
+</body>
+</html>

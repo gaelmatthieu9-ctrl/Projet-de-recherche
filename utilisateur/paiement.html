@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paiement | e-Services RDC</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html">e-Services administratifs · RDC</a><nav><a href="index.html">Accueil</a><a href="catalogue.html">Documents</a><a href="mes-demandes.html">Mes demandes</a><a href="profil.html">Profil</a><a href="connexion.html">Connexion</a></nav></header>
+<main class="narrow">
+<h1>Paiement</h1><p class="note">SIMULATION : aucun argent réel n’est débité</p><p id="t"></p><form class="box" id="f" action=""><p>Frais administratifs : [MONTANT]</p><label>Résultat à simuler<select id="r"><option value="ok">Succès</option><option value="ko">Échec</option><option value="no">Annulation</option></select></label><button class="btn full">Simuler le paiement</button></form><p id="m" role="status"></p>
+<section class="box"><h2>Comprendre cette étape</h2><p>Le paiement est simulé afin de montrer le parcours complet. Ne saisissez aucun numéro de carte ni code de paiement mobile.</p></section><section class="box"><h2>En cas d’échec</h2><p>La demande reste en attente. Vous pouvez la retrouver dans Mes demandes et relancer le paiement.</p></section><section class="box"><h2>Questions fréquentes</h2><details><summary>Puis-je faire une demande depuis mon téléphone ?</summary><p>Oui, les pages s’adaptent aux petits écrans.</p></details><details><summary>Puis-je demander plusieurs documents ?</summary><p>Oui, créez une demande distincte pour chacun.</p></details><details><summary>Que faire si mes informations sont fausses ?</summary><p>Signalez-le à l’administration et attendez sa demande de complément avant d’envoyer une nouvelle pièce.</p></details></section>
+</main>
+<footer><div><section><h2>À propos</h2><p>e-Services administratifs RDC est une maquette de portail pour les démarches en ligne. Ce n’est pas un service officiel.</p></section><section><h2>Accès rapide</h2><ul><li><a href="catalogue.html">Documents</a></li><li><a href="mes-demandes.html">Mes demandes</a></li><li><a href="profil.html">Profil</a></li></ul></section><section><h2>Contact</h2><p>Adresse : [À CONFIRMER]<br>Téléphone : [+243 …]<br>E-mail : [À CONFIRMER]<br>Horaires : [À CONFIRMER]</p></section><section><h2>Informations utiles</h2><p>Paiements simulés. Aucun argent n’est débité. Conditions d’utilisation et politique de confidentialité à rédiger.</p></section></div><p>© 2026 e-Services RDC, démonstration</p></footer>
+<script src="app.js"></script>
+<script>const d=one();t.textContent=d.ref;f.onsubmit=e=>{e.preventDefault();if(r.value!="ok"){m.textContent=r.value=="ko"?"Échec : la demande reste en attente de paiement.":"Annulation : aucun paiement comptabilisé.";return}d.paye=1;d.statut="En vérification";save(d);location.href="recu.html?ref="+d.ref}</script>
+<script src="fx.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reçu | e-Services RDC</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html">e-Services administratifs · RDC</a><nav><a href="index.html">Accueil</a><a href="catalogue.html">Documents</a><a href="mes-demandes.html">Mes demandes</a><a href="profil.html">Profil</a><a href="connexion.html">Connexion</a></nav></header>
+<main class="narrow">
+<h1>Reçu de démonstration</h1><p class="note">SIMULATION : aucun argent réel n’est débité</p><section class="box"><p id="t"></p><button class="btn full" onclick="print()">Imprimer le reçu</button><a class="btn alt full" href="mes-demandes.html">Voir mes demandes</a></section>
+<section class="box"><h2>Conservez votre reçu</h2><p>Notez la référence de la demande : elle permet d’identifier votre dossier. Vous pouvez imprimer cette page ou l’enregistrer au format PDF.</p></section><section class="box"><h2>Valeur du reçu</h2><p>Ce reçu de démonstration ne prouve aucun paiement et n’a aucune valeur officielle.</p></section><section class="box"><h2>Questions fréquentes</h2><details><summary>Puis-je faire une demande depuis mon téléphone ?</summary><p>Oui, les pages s’adaptent aux petits écrans.</p></details><details><summary>Puis-je demander plusieurs documents ?</summary><p>Oui, créez une demande distincte pour chacun.</p></details><details><summary>Que faire si mes informations sont fausses ?</summary><p>Signalez-le à l’administration et attendez sa demande de complément avant d’envoyer une nouvelle pièce.</p></details></section>
+</main>
+<footer><div><section><h2>À propos</h2><p>e-Services administratifs RDC est une maquette de portail pour les démarches en ligne. Ce n’est pas un service officiel.</p></section><section><h2>Accès rapide</h2><ul><li><a href="catalogue.html">Documents</a></li><li><a href="mes-demandes.html">Mes demandes</a></li><li><a href="profil.html">Profil</a></li></ul></section><section><h2>Contact</h2><p>Adresse : [À CONFIRMER]<br>Téléphone : [+243 …]<br>E-mail : [À CONFIRMER]<br>Horaires : [À CONFIRMER]</p></section><section><h2>Informations utiles</h2><p>Paiements simulés. Aucun argent n’est débité. Conditions d’utilisation et politique de confidentialité à rédiger.</p></section></div><p>© 2026 e-Services RDC, démonstration</p></footer>
+<script src="app.js"></script>
+<script>const d=one();t.innerHTML=`Demande : ${esc(d.ref)}<br>Document : ${DOCS[d.doc][0]}<br>Montant : [MONTANT]<br>Transaction : SIM-${esc(d.ref.slice(4))}`</script>
+<script src="fx.js"></script>
+</body>
+</html>

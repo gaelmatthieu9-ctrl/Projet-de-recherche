@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nouvelle demande | e-Services RDC</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html">e-Services administratifs · RDC</a><nav><a href="index.html">Accueil</a><a href="catalogue.html">Documents</a><a href="mes-demandes.html">Mes demandes</a><a href="profil.html">Profil</a><a href="connexion.html">Connexion</a></nav></header>
+<main class="narrow">
+<h1>Nouvelle demande</h1><p id="t"></p><form class="box" id="f" action=""><label>Nom complet<input type="text" required id="nom"></label><label>Adresse de résidence<input type="text" required id="ad"></label><label>Motif de la demande<input type="text" required id="mo"></label><label>Pièce d’identité (PDF, JPG)<input type="file" required accept=".pdf,.jpg,.jpeg"></label><label><span id="p"></span> (PDF, JPG)<input type="file" required accept=".pdf,.jpg,.jpeg"></label><p class="muted">Taille maximale : [X] Mo</p><button class="btn full">Continuer vers le paiement</button></form>
+<section class="box"><h2>Remplir le formulaire</h2><p>Recopiez vos informations exactement comme sur vos documents officiels. Précisez le motif en une phrase simple, par exemple une inscription scolaire ou un dossier d’emploi.</p></section><section class="box"><h2>Vos fichiers</h2><p>Les formats acceptés sont PDF et JPG. Dans cette démonstration, les fichiers restent sur votre appareil et ne sont pas transmis.</p></section><section class="box"><h2>Questions fréquentes</h2><details><summary>Puis-je faire une demande depuis mon téléphone ?</summary><p>Oui, les pages s’adaptent aux petits écrans.</p></details><details><summary>Puis-je demander plusieurs documents ?</summary><p>Oui, créez une demande distincte pour chacun.</p></details><details><summary>Que faire si mes informations sont fausses ?</summary><p>Signalez-le à l’administration et attendez sa demande de complément avant d’envoyer une nouvelle pièce.</p></details></section>
+</main>
+<footer><div><section><h2>À propos</h2><p>e-Services administratifs RDC est une maquette de portail pour les démarches en ligne. Ce n’est pas un service officiel.</p></section><section><h2>Accès rapide</h2><ul><li><a href="catalogue.html">Documents</a></li><li><a href="mes-demandes.html">Mes demandes</a></li><li><a href="profil.html">Profil</a></li></ul></section><section><h2>Contact</h2><p>Adresse : [À CONFIRMER]<br>Téléphone : [+243 …]<br>E-mail : [À CONFIRMER]<br>Horaires : [À CONFIRMER]</p></section><section><h2>Informations utiles</h2><p>Paiements simulés. Aucun argent n’est débité. Conditions d’utilisation et politique de confidentialité à rédiger.</p></section></div><p>© 2026 e-Services RDC, démonstration</p></footer>
+<script src="app.js"></script>
+<script>const k=DOCS[P.get("doc")]?P.get("doc"):"r";t.textContent=DOCS[k][0];p.textContent=DOCS[k][1];f.onsubmit=e=>{e.preventDefault();const ref="DEM-"+String(Date.now()).slice(-6);save({ref,doc:k,nom:nom.value,adresse:ad.value,objet:mo.value,statut:"En attente de paiement"});location.href="paiement.html?ref="+ref}</script>
+<script src="fx.js"></script>
+</body>
+</html>
