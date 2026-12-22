@@ -1,21 +1,90 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Créer un compte | e-Services RDC</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header><a class="brand" href="index.html">e-Services administratifs · RDC</a><nav><a href="index.html">Accueil</a><a href="catalogue.html">Documents</a><a href="mes-demandes.html">Mes demandes</a><a href="profil.html">Profil</a><a href="connexion.html">Connexion</a></nav></header>
-<main class="narrow">
-<h1>Créer un compte</h1><form class="box" id="f" action="catalogue.html"><label>Nom complet<input type="text" required ></label><label>E-mail<input type="email" required ></label><label>Téléphone<input type="tel" required placeholder="+243 …"></label><label>Mot de passe<input type="password" required minlength="8"></label><button class="btn full">Créer mon compte</button></form>
-<section class="box"><h2>Pourquoi créer un compte ?</h2><p>Le compte permet de reprendre une démarche, de suivre son avancement et de recevoir les demandes de complément. Indiquez votre nom tel qu’il figure sur votre pièce d’identité.</p></section><section class="box"><h2>Bien choisir son mot de passe</h2><p>Utilisez au moins huit caractères et évitez votre date de naissance ou votre nom. Une courte phrase facile à retenir est plus sûre qu’un mot isolé.</p></section><section class="box"><h2>Questions fréquentes</h2><details><summary>Puis-je faire une demande depuis mon téléphone ?</summary><p>Oui, les pages s’adaptent aux petits écrans.</p></details><details><summary>Puis-je demander plusieurs documents ?</summary><p>Oui, créez une demande distincte pour chacun.</p></details><details><summary>Que faire si mes informations sont fausses ?</summary><p>Signalez-le à l’administration et attendez sa demande de complément avant d’envoyer une nouvelle pièce.</p></details></section>
-</main>
-<footer><div><section><h2>À propos</h2><p>e-Services administratifs RDC est une maquette de portail pour les démarches en ligne. Ce n’est pas un service officiel.</p></section><section><h2>Accès rapide</h2><ul><li><a href="catalogue.html">Documents</a></li><li><a href="mes-demandes.html">Mes demandes</a></li><li><a href="profil.html">Profil</a></li></ul></section><section><h2>Contact</h2><p>Adresse : [À CONFIRMER]<br>Téléphone : [+243 …]<br>E-mail : [À CONFIRMER]<br>Horaires : [À CONFIRMER]</p></section><section><h2>Informations utiles</h2><p>Paiements simulés. Aucun argent n’est débité. Conditions d’utilisation et politique de confidentialité à rédiger.</p></section></div><p>© 2026 e-Services RDC, démonstration</p></footer>
-<script src="app.js"></script>
-<script></script>
-<script src="fx.js"></script>
-</body>
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <title>Créer un compte | Communet</title>
+        <link href="../bootstrap/bootstrap/css/bootstrap-grid.min.css" rel="stylesheet" />
+        <link href="../bootstrap/responsive-nav.css" rel="stylesheet" />
+        <link href="../style.css" rel="stylesheet" />
+    </head>
+    <body>
+        <header class="site-navbar">
+            <div class="container nav-container"><a class="brand" href="index.html"><img alt="Armoiries de la République démocratique du Congo" src="../images/armoiries-rdc.svg" /><span>Communet</span></a><button aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu" class="nav-toggle" data-bs-target="#menu" data-bs-toggle="collapse" type="button">☰</button>
+                <nav>
+                    <div class="collapse" id="menu">
+                        <ul class="nav-menu">
+                            <li><a href="index.html">Accueil</a></li>
+                            <li><a href="catalogue.html">Documents</a></li>
+                            <li><a href="mes-demandes.html">Mes demandes</a></li>
+                            <li><a href="profil.html">Profil</a></li>
+                            <li><a href="connexion.html">Connexion</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </header>
+        <main class="container">
+            <h1>Créer un compte</h1>
+            <form action="catalogue.html" id="f">
+                <p class="aide">Les champs marqués * sont obligatoires.</p><label>Nom complet<span aria-hidden="true" class="etoile"> *</span><input maxlength="150" pattern=".*\S.*\S.*" required="" title="Au moins 2 caractères" type="text" /></label>
+                <label>E-mail<span aria-hidden="true" class="etoile"> *</span><input autocomplete="email" maxlength="120" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" required="" title="Exemple : nom@domaine.com" type="email" /></label>
+                <label>Téléphone<span aria-hidden="true" class="etoile"> *</span><input autocomplete="tel" pattern="\+?[0-9 ]{9,17}" placeholder="+243 …" required="" title="9 à 17 chiffres, par exemple +243 812 345 678" type="tel" /></label>
+                <label>Mot de passe<span aria-hidden="true" class="etoile"> *</span><input maxlength="64" minlength="8" required="" type="password" /></label>
+                <button>Créer mon compte</button>
+            </form>
+            <section>
+                <h2>Pourquoi créer un compte ?</h2>
+                <p>Le compte permet de reprendre une démarche, de suivre son avancement et de recevoir les demandes de complément. Indiquez votre nom tel qu’il figure sur votre pièce d’identité.</p>
+            </section>
+            <section>
+                <h2>Bien choisir son mot de passe</h2>
+                <p>Utilisez au moins huit caractères et évitez votre date de naissance ou votre nom. Une courte phrase facile à retenir est plus sûre qu’un mot isolé.</p>
+            </section>
+            <section>
+                <h2>Questions fréquentes</h2>
+                <details>
+                    <summary>Puis-je faire une demande depuis mon téléphone ?</summary>
+                    <p>Oui, les pages s’adaptent aux petits écrans.</p>
+                </details>
+                <details>
+                    <summary>Puis-je demander plusieurs documents ?</summary>
+                    <p>Oui, créez une demande distincte pour chacun.</p>
+                </details>
+                <details>
+                    <summary>Que faire si mes informations sont fausses ?</summary>
+                    <p>Signalez-le à l’administration et attendez sa demande de complément avant d’envoyer une nouvelle pièce.</p>
+                </details>
+            </section>
+        </main>
+        <footer class="container">
+            <div class="row g-3">
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>À propos</h2>
+                    <p>Communet est une maquette de portail pour les démarches en ligne. Ce n’est pas un service officiel.</p>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Accès rapide</h2>
+                    <ul>
+                        <li><a href="catalogue.html">Documents</a></li>
+                        <li><a href="mes-demandes.html">Mes demandes</a></li>
+                        <li><a href="profil.html">Profil</a></li>
+                    </ul>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Contact</h2>
+                    <p>Adresse : [À CONFIRMER]<br />
+                        Téléphone : [+243 …]<br />
+                        E-mail : [À CONFIRMER]<br />
+                        Horaires : [À CONFIRMER]</p>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Informations utiles</h2>
+                    <p>Paiements simulés. Aucun argent n’est débité. Conditions d’utilisation et politique de confidentialité à rédiger.</p>
+                </section>
+            </div>
+            <p>© 2026 Communet, démonstration</p>
+        </footer>
+        <script src="../bootstrap/bootstrap/js/bootstrap.bundle.min.js"></script>
+    </body>
 </html>

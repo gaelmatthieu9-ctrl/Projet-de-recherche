@@ -1,21 +1,93 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tableau de bord | e-Services RDC</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header><a class="brand" href="index.html">e-Services administratifs · RDC</a><nav><a href="index.html" class=on>Tableau de bord</a><a href="commandes.html">Commandes</a><a href="utilisateurs.html">Utilisateurs</a><a href="gestion.html">Gestion</a><a href="../utilisateur/connexion.html">Déconnexion</a></nav></header>
-<main>
-<h1>Tableau de bord</h1><div class="grid" id="k"></div><a class="btn" href="commandes.html">Traiter les commandes</a>
-<section class="box"><h2>Lire le tableau de bord</h2><p>Les compteurs résument les commandes payées et leur avancement. Commencez chaque journée par les dossiers en vérification, des plus anciens aux plus récents.</p></section><section class="box"><h2>Organisation du travail</h2><p>L’agent vérifie les pièces, le responsable valide, puis le document est mis à disposition. Chaque changement de statut est noté dans le journal.</p></section><section class="box"><h2>Questions fréquentes</h2><details><summary>Pourquoi une commande n’apparaît-elle pas ?</summary><p>Seules les demandes payées (en simulation) et enregistrées dans ce navigateur sont listées.</p></details><details><summary>Quand un motif est-il obligatoire ?</summary><p>Pour demander un complément ou rejeter un dossier.</p></details><details><summary>Les accès sont-ils protégés ?</summary><p>Non, cette maquette n’a pas d’authentification réelle.</p></details></section>
-</main>
-<footer><div><section><h2>À propos</h2><p>e-Services administratifs RDC est une maquette de portail pour les démarches en ligne. Ce n’est pas un service officiel.</p></section><section><h2>Accès rapide</h2><ul><li><a href="commandes.html">Commandes</a></li><li><a href="utilisateurs.html">Utilisateurs</a></li><li><a href="gestion.html">Gestion</a></li></ul></section><section><h2>Contact</h2><p>Adresse : [À CONFIRMER]<br>Téléphone : [+243 …]<br>E-mail : [À CONFIRMER]<br>Horaires : [À CONFIRMER]</p></section><section><h2>Informations utiles</h2><p>Paiements simulés. Aucun argent n’est débité. Conditions d’utilisation et politique de confidentialité à rédiger.</p></section></div><p>© 2026 e-Services RDC, démonstration</p></footer>
-<script src="app.js"></script>
-<script>const l=all(),c=s=>l.filter(d=>d.statut==s).length;k.innerHTML=[["Commandes reçues",l.filter(d=>d.paye).length],["En vérification",c("En vérification")],["En validation",c("En validation")],["Disponibles",c("Disponible")]].map(x=>`<div class="box">${x[0]}<h1>${x[1]}</h1></div>`).join("")</script>
-<script src="fx.js"></script>
-</body>
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <title>Tableau de bord | Communet</title>
+        <link href="../bootstrap/bootstrap/css/bootstrap-grid.min.css" rel="stylesheet" />
+        <link href="../bootstrap/responsive-nav.css" rel="stylesheet" />
+        <link href="../style.css" rel="stylesheet" />
+    </head>
+    <body>
+        <header class="site-navbar">
+            <div class="container nav-container"><a class="brand" href="index.html"><img alt="Armoiries de la République démocratique du Congo" src="../images/armoiries-rdc.svg" /><span>Communet</span></a><button aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu" class="nav-toggle" data-bs-target="#menu" data-bs-toggle="collapse" type="button">☰</button>
+                <nav>
+                    <div class="collapse" id="menu">
+                        <ul class="nav-menu">
+                            <li><a class="active" href="index.html">Tableau de bord</a></li>
+                            <li><a href="commandes.html">Commandes</a></li>
+                            <li><a href="utilisateurs.html">Utilisateurs</a></li>
+                            <li><a href="gestion.html">Gestion</a></li>
+                            <li><a href="../utilisateur/connexion.html">Déconnexion</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </header>
+        <main class="container">
+            <h1>Tableau de bord</h1>
+            <div id="k">
+                <div>Commandes reçues<h1>2</h1>
+                </div>
+                <div>En vérification<h1>0</h1>
+                </div>
+                <div>En validation<h1>0</h1>
+                </div>
+                <div>Disponibles<h1>1</h1>
+                </div>
+            </div><a href="commandes.html">Traiter les commandes</a>
+            <section>
+                <h2>Lire le tableau de bord</h2>
+                <p>Les compteurs résument les commandes payées et leur avancement. Commencez chaque journée par les dossiers en vérification, des plus anciens aux plus récents.</p>
+            </section>
+            <section>
+                <h2>Organisation du travail</h2>
+                <p>L’agent vérifie les pièces, le responsable valide, puis le document est mis à disposition. Chaque changement de statut est noté dans le journal.</p>
+            </section>
+            <section>
+                <h2>Questions fréquentes</h2>
+                <details>
+                    <summary>Pourquoi une commande n’apparaît-elle pas ?</summary>
+                    <p>Seules les demandes payées (en simulation) et enregistrées dans ce navigateur sont listées.</p>
+                </details>
+                <details>
+                    <summary>Quand un motif est-il obligatoire ?</summary>
+                    <p>Pour demander un complément ou rejeter un dossier.</p>
+                </details>
+                <details>
+                    <summary>Les accès sont-ils protégés ?</summary>
+                    <p>Non, cette maquette n’a pas d’authentification réelle.</p>
+                </details>
+            </section>
+        </main>
+        <footer class="container">
+            <div class="row g-3">
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>À propos</h2>
+                    <p>Communet est une maquette de portail pour les démarches en ligne. Ce n’est pas un service officiel.</p>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Accès rapide</h2>
+                    <ul>
+                        <li><a href="commandes.html">Commandes</a></li>
+                        <li><a href="utilisateurs.html">Utilisateurs</a></li>
+                        <li><a href="gestion.html">Gestion</a></li>
+                    </ul>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Contact</h2>
+                    <p>Adresse : [À CONFIRMER]<br />
+                        Téléphone : [+243 …]<br />
+                        E-mail : [À CONFIRMER]<br />
+                        Horaires : [À CONFIRMER]</p>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Informations utiles</h2>
+                    <p>Paiements simulés. Aucun argent n’est débité. Conditions d’utilisation et politique de confidentialité à rédiger.</p>
+                </section>
+            </div>
+            <p>© 2026 Communet, démonstration</p>
+        </footer>
+        <script src="../bootstrap/bootstrap/js/bootstrap.bundle.min.js"></script>
+    </body>
 </html>

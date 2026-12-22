@@ -1,21 +1,97 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suivi | e-Services RDC</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header><a class="brand" href="index.html">e-Services administratifs · RDC</a><nav><a href="index.html">Accueil</a><a href="catalogue.html">Documents</a><a href="mes-demandes.html">Mes demandes</a><a href="profil.html">Profil</a><a href="connexion.html">Connexion</a></nav></header>
-<main class="narrow">
-<h1>Suivi de ma demande</h1><p id="t"></p><ol class="steps" id="s"></ol><form class="note" id="f" hidden><h2>Complément demandé</h2><p id="mo"></p><label>Nouvelle pièce<input type="file" required accept=".pdf,.jpg,.jpeg"></label><button class="btn full">Ajouter la pièce</button></form>
-<section class="box"><h2>Les étapes du dossier</h2><p>La barre de progression montre les étapes franchies et l’étape en cours. Le statut change lorsque l’administration traite le dossier.</p></section><section class="box"><h2>Répondre à un complément</h2><p>Lisez le motif, préparez une nouvelle pièce plus lisible ou plus récente, puis envoyez-la. La demande repasse alors en vérification.</p></section><section class="box"><h2>Questions fréquentes</h2><details><summary>Puis-je faire une demande depuis mon téléphone ?</summary><p>Oui, les pages s’adaptent aux petits écrans.</p></details><details><summary>Puis-je demander plusieurs documents ?</summary><p>Oui, créez une demande distincte pour chacun.</p></details><details><summary>Que faire si mes informations sont fausses ?</summary><p>Signalez-le à l’administration et attendez sa demande de complément avant d’envoyer une nouvelle pièce.</p></details></section>
-</main>
-<footer><div><section><h2>À propos</h2><p>e-Services administratifs RDC est une maquette de portail pour les démarches en ligne. Ce n’est pas un service officiel.</p></section><section><h2>Accès rapide</h2><ul><li><a href="catalogue.html">Documents</a></li><li><a href="mes-demandes.html">Mes demandes</a></li><li><a href="profil.html">Profil</a></li></ul></section><section><h2>Contact</h2><p>Adresse : [À CONFIRMER]<br>Téléphone : [+243 …]<br>E-mail : [À CONFIRMER]<br>Horaires : [À CONFIRMER]</p></section><section><h2>Informations utiles</h2><p>Paiements simulés. Aucun argent n’est débité. Conditions d’utilisation et politique de confidentialité à rédiger.</p></section></div><p>© 2026 e-Services RDC, démonstration</p></footer>
-<script src="app.js"></script>
-<script>const d=one(),E=["Soumise","Paiement simulé","En vérification","En validation","Disponible"],n={"En validation":3,Disponible:5}[d.statut]||2;t.innerHTML=`${DOCS[d.doc][0]} (${esc(d.ref)}) ${badge(d.statut)}`;s.innerHTML=E.map((x,i)=>`<li class="${i<n?"done":i==n?"now":""}">${x}</li>`).join("");f.hidden=d.statut!="À compléter";mo.textContent="Motif : "+(d.motif||"");f.onsubmit=e=>{e.preventDefault();d.statut="En vérification";save(d);location.reload()}</script>
-<script src="fx.js"></script>
-</body>
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <title>Suivi | Communet</title>
+        <link href="../bootstrap/bootstrap/css/bootstrap-grid.min.css" rel="stylesheet" />
+        <link href="../bootstrap/responsive-nav.css" rel="stylesheet" />
+        <link href="../style.css" rel="stylesheet" />
+    </head>
+    <body>
+        <header class="site-navbar">
+            <div class="container nav-container"><a class="brand" href="index.html"><img alt="Armoiries de la République démocratique du Congo" src="../images/armoiries-rdc.svg" /><span>Communet</span></a><button aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu" class="nav-toggle" data-bs-target="#menu" data-bs-toggle="collapse" type="button">☰</button>
+                <nav>
+                    <div class="collapse" id="menu">
+                        <ul class="nav-menu">
+                            <li><a href="index.html">Accueil</a></li>
+                            <li><a href="catalogue.html">Documents</a></li>
+                            <li><a href="mes-demandes.html">Mes demandes</a></li>
+                            <li><a href="profil.html">Profil</a></li>
+                            <li><a href="connexion.html">Connexion</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </header>
+        <main class="container">
+            <h1>Suivi de ma demande</h1>
+            <p id="t">Attestation de résidence (DEM-000123) <span>À compléter</span></p>
+            <ol id="s">
+                <li>Soumise</li>
+                <li>Paiement simulé</li>
+                <li>En vérification</li>
+                <li>En validation</li>
+                <li>Disponible</li>
+            </ol>
+            <form action="suivi.html" id="f">
+                <h2>Complément demandé</h2>
+                <p id="mo">Motif : Justificatif de domicile illisible.</p>
+                <p class="aide">Les champs marqués * sont obligatoires.</p><label>Nouvelle pièce<span aria-hidden="true" class="etoile"> *</span><input accept=".pdf,.jpg,.jpeg" required="" type="file" /></label>
+                <button>Ajouter la pièce</button>
+            </form>
+            <section>
+                <h2>Les étapes du dossier</h2>
+                <p>La barre de progression montre les étapes franchies et l’étape en cours. Le statut change lorsque l’administration traite le dossier.</p>
+            </section>
+            <section>
+                <h2>Répondre à un complément</h2>
+                <p>Lisez le motif, préparez une nouvelle pièce plus lisible ou plus récente, puis envoyez-la. La demande repasse alors en vérification.</p>
+            </section>
+            <section>
+                <h2>Questions fréquentes</h2>
+                <details>
+                    <summary>Puis-je faire une demande depuis mon téléphone ?</summary>
+                    <p>Oui, les pages s’adaptent aux petits écrans.</p>
+                </details>
+                <details>
+                    <summary>Puis-je demander plusieurs documents ?</summary>
+                    <p>Oui, créez une demande distincte pour chacun.</p>
+                </details>
+                <details>
+                    <summary>Que faire si mes informations sont fausses ?</summary>
+                    <p>Signalez-le à l’administration et attendez sa demande de complément avant d’envoyer une nouvelle pièce.</p>
+                </details>
+            </section>
+        </main>
+        <footer class="container">
+            <div class="row g-3">
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>À propos</h2>
+                    <p>Communet est une maquette de portail pour les démarches en ligne. Ce n’est pas un service officiel.</p>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Accès rapide</h2>
+                    <ul>
+                        <li><a href="catalogue.html">Documents</a></li>
+                        <li><a href="mes-demandes.html">Mes demandes</a></li>
+                        <li><a href="profil.html">Profil</a></li>
+                    </ul>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Contact</h2>
+                    <p>Adresse : [À CONFIRMER]<br />
+                        Téléphone : [+243 …]<br />
+                        E-mail : [À CONFIRMER]<br />
+                        Horaires : [À CONFIRMER]</p>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Informations utiles</h2>
+                    <p>Paiements simulés. Aucun argent n’est débité. Conditions d’utilisation et politique de confidentialité à rédiger.</p>
+                </section>
+            </div>
+            <p>© 2026 Communet, démonstration</p>
+        </footer>
+        <script src="../bootstrap/bootstrap/js/bootstrap.bundle.min.js"></script>
+    </body>
 </html>

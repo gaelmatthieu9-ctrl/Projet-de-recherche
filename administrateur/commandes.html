@@ -1,21 +1,114 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Commandes reçues | e-Services RDC</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header><a class="brand" href="index.html">e-Services administratifs · RDC</a><nav><a href="index.html">Tableau de bord</a><a href="commandes.html" class=on>Commandes</a><a href="utilisateurs.html">Utilisateurs</a><a href="gestion.html">Gestion</a><a href="../utilisateur/connexion.html">Déconnexion</a></nav></header>
-<main>
-<h1>Commandes reçues</h1><label>Filtrer par statut<select id="s"><option value="">Toutes</option><option>En vérification</option><option>À compléter</option><option>En validation</option><option>Disponible</option><option>Rejetée</option></select></label><div class="box"><table><thead><tr><th>Référence</th><th>Demandeur</th><th>Document</th><th>Statut</th><th>Action</th></tr></thead><tbody id="l"></tbody></table></div>
-<section class="box"><h2>Traiter la file</h2><p>Utilisez le filtre pour isoler un statut. Ouvrez chaque commande avant de décider et ne traitez qu’un dossier à la fois.</p></section><section class="box"><h2>Priorités</h2><p>Les dossiers revenus après un complément méritent une reprise rapide, car le demandeur a déjà attendu.</p></section><section class="box"><h2>Questions fréquentes</h2><details><summary>Pourquoi une commande n’apparaît-elle pas ?</summary><p>Seules les demandes payées (en simulation) et enregistrées dans ce navigateur sont listées.</p></details><details><summary>Quand un motif est-il obligatoire ?</summary><p>Pour demander un complément ou rejeter un dossier.</p></details><details><summary>Les accès sont-ils protégés ?</summary><p>Non, cette maquette n’a pas d’authentification réelle.</p></details></section>
-</main>
-<footer><div><section><h2>À propos</h2><p>e-Services administratifs RDC est une maquette de portail pour les démarches en ligne. Ce n’est pas un service officiel.</p></section><section><h2>Accès rapide</h2><ul><li><a href="commandes.html">Commandes</a></li><li><a href="utilisateurs.html">Utilisateurs</a></li><li><a href="gestion.html">Gestion</a></li></ul></section><section><h2>Contact</h2><p>Adresse : [À CONFIRMER]<br>Téléphone : [+243 …]<br>E-mail : [À CONFIRMER]<br>Horaires : [À CONFIRMER]</p></section><section><h2>Informations utiles</h2><p>Paiements simulés. Aucun argent n’est débité. Conditions d’utilisation et politique de confidentialité à rédiger.</p></section></div><p>© 2026 e-Services RDC, démonstration</p></footer>
-<script src="app.js"></script>
-<script>const row=(h,c)=>"<tr>"+c.map((x,i)=>`<td data-l="${h[i]}">${x}</td>`).join("")+"</tr>";const show=()=>l.innerHTML=all().filter(d=>d.paye&&(!s.value||d.statut==s.value)).map(d=>row(["Référence","Demandeur","Document","Statut","Action"],[esc(d.ref),esc(d.nom),DOCS[d.doc][0],badge(d.statut),`<a href="commande.html?ref=${esc(d.ref)}">Examiner</a>`])).join("")||"<tr><td>Aucune commande avec ce statut.</td></tr>";s.onchange=show;show();onstorage=show</script>
-<script src="fx.js"></script>
-</body>
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <title>Commandes reçues | Communet</title>
+        <link href="../bootstrap/bootstrap/css/bootstrap-grid.min.css" rel="stylesheet" />
+        <link href="../bootstrap/responsive-nav.css" rel="stylesheet" />
+        <link href="../style.css" rel="stylesheet" />
+    </head>
+    <body>
+        <header class="site-navbar">
+            <div class="container nav-container"><a class="brand" href="index.html"><img alt="Armoiries de la République démocratique du Congo" src="../images/armoiries-rdc.svg" /><span>Communet</span></a><button aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu" class="nav-toggle" data-bs-target="#menu" data-bs-toggle="collapse" type="button">☰</button>
+                <nav>
+                    <div class="collapse" id="menu">
+                        <ul class="nav-menu">
+                            <li><a href="index.html">Tableau de bord</a></li>
+                            <li><a class="active" href="commandes.html">Commandes</a></li>
+                            <li><a href="utilisateurs.html">Utilisateurs</a></li>
+                            <li><a href="gestion.html">Gestion</a></li>
+                            <li><a href="../utilisateur/connexion.html">Déconnexion</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </header>
+        <main class="container">
+            <h1>Commandes reçues</h1>
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Référence</th>
+                            <th>Demandeur</th>
+                            <th>Document</th>
+                            <th>Statut</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="l">
+                        <tr>
+                            <td>DEM-000123</td>
+                            <td>[Nom]</td>
+                            <td>Attestation de résidence</td>
+                            <td><span>À compléter</span></td>
+                            <td><a href="commande-DEM-000123.html">Examiner</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>DEM-000118</td>
+                            <td>[Nom]</td>
+                            <td>Acte de naissance</td>
+                            <td><span>Disponible</span></td>
+                            <td><a href="commande-DEM-000118.html">Examiner</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <section>
+                <h2>Traiter la file</h2>
+                <p>Utilisez le filtre pour isoler un statut. Ouvrez chaque commande avant de décider et ne traitez qu’un dossier à la fois.</p>
+            </section>
+            <section>
+                <h2>Priorités</h2>
+                <p>Les dossiers revenus après un complément méritent une reprise rapide, car le demandeur a déjà attendu.</p>
+            </section>
+            <section>
+                <h2>Questions fréquentes</h2>
+                <details>
+                    <summary>Pourquoi une commande n’apparaît-elle pas ?</summary>
+                    <p>Seules les demandes payées (en simulation) et enregistrées dans ce navigateur sont listées.</p>
+                </details>
+                <details>
+                    <summary>Quand un motif est-il obligatoire ?</summary>
+                    <p>Pour demander un complément ou rejeter un dossier.</p>
+                </details>
+                <details>
+                    <summary>Les accès sont-ils protégés ?</summary>
+                    <p>Non, cette maquette n’a pas d’authentification réelle.</p>
+                </details>
+            </section>
+        </main>
+        <footer class="container">
+            <div class="row g-3">
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>À propos</h2>
+                    <p>Communet est une maquette de portail pour les démarches en ligne. Ce n’est pas un service officiel.</p>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Accès rapide</h2>
+                    <ul>
+                        <li><a href="commandes.html">Commandes</a></li>
+                        <li><a href="utilisateurs.html">Utilisateurs</a></li>
+                        <li><a href="gestion.html">Gestion</a></li>
+                    </ul>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Contact</h2>
+                    <p>Adresse : [À CONFIRMER]<br />
+                        Téléphone : [+243 …]<br />
+                        E-mail : [À CONFIRMER]<br />
+                        Horaires : [À CONFIRMER]</p>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Informations utiles</h2>
+                    <p>Paiements simulés. Aucun argent n’est débité. Conditions d’utilisation et politique de confidentialité à rédiger.</p>
+                </section>
+            </div>
+            <p>© 2026 Communet, démonstration</p>
+        </footer>
+        <script src="../bootstrap/bootstrap/js/bootstrap.bundle.min.js"></script>
+    </body>
 </html>

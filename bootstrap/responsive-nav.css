@@ -1,0 +1,19 @@
+/* Navigation responsive minimale, avec le comportement collapse de Bootstrap 5 */
+.site-navbar { background:#174a7e; color:#fff; padding:.75rem 1rem; }
+.site-navbar .nav-container { width:100%; margin:0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+.site-navbar .brand { color:#fff; text-decoration:none; font-weight:700; }
+.site-navbar .nav-toggle { display:none; color:#fff; background:transparent; border:1px solid rgba(255,255,255,.55); border-radius:.35rem; padding:.35rem .65rem; font-size:1.25rem; }
+.site-navbar .nav-menu { display:flex; align-items:center; gap:1rem; list-style:none; margin:0; padding:0; }
+.site-navbar .nav-menu a { color:#fff; text-decoration:none; padding:.4rem .2rem; display:block; }
+.site-navbar .nav-menu a:hover, .site-navbar .nav-menu a.active { text-decoration:underline; }
+.site-navbar .collapse:not(.show) { display:none; }
+.site-navbar .collapse.show { display:block; }
+@media (min-width: 992px) {
+  .site-navbar .collapse { display:flex !important; flex-basis:auto; }
+}
+@media (max-width: 991.98px) {
+  .site-navbar .nav-toggle { display:block; }
+  .site-navbar .collapse { flex-basis:100%; width:100%; }
+  .site-navbar .nav-menu { display:flex; flex-direction:column; align-items:stretch; gap:.15rem; padding-top:.75rem; }
+  .site-navbar .nav-menu a { padding:.6rem .25rem; }
+}

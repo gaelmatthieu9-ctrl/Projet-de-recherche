@@ -1,21 +1,175 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gestion | e-Services RDC</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header><a class="brand" href="index.html">e-Services administratifs · RDC</a><nav><a href="index.html">Tableau de bord</a><a href="commandes.html">Commandes</a><a href="utilisateurs.html">Utilisateurs</a><a href="gestion.html" class=on>Gestion</a><a href="../utilisateur/connexion.html">Déconnexion</a></nav></header>
-<main>
-<h1>Gestion</h1><h2>Catalogue des documents</h2><div class="box"><table><thead><tr><th>Document</th><th>Pièces</th><th>Frais</th></tr></thead><tbody id="c"></tbody></table></div><h2>Paiements simulés</h2><div class="box"><table><thead><tr><th>Transaction</th><th>Demande</th><th>Montant</th></tr></thead><tbody id="p"></tbody></table></div><h2>Journal d’activité</h2><div class="box"><table><thead><tr><th>Date</th><th>Demande</th><th>Nouveau statut</th></tr></thead><tbody id="j"></tbody></table></div><h2>Réclamations</h2><p class="box">Aucune réclamation à traiter.</p>
-<section class="box"><h2>Tenir le catalogue</h2><p>Les pièces et les frais publiés doivent correspondre aux règles officielles. Faites confirmer les valeurs manquantes avant publication.</p></section><section class="box"><h2>Utiliser le journal</h2><p>Il aide à retracer les décisions prises sur ce navigateur. Un service réel devra conserver ce journal sur un serveur sécurisé.</p></section><section class="box"><h2>Questions fréquentes</h2><details><summary>Pourquoi une commande n’apparaît-elle pas ?</summary><p>Seules les demandes payées (en simulation) et enregistrées dans ce navigateur sont listées.</p></details><details><summary>Quand un motif est-il obligatoire ?</summary><p>Pour demander un complément ou rejeter un dossier.</p></details><details><summary>Les accès sont-ils protégés ?</summary><p>Non, cette maquette n’a pas d’authentification réelle.</p></details></section>
-</main>
-<footer><div><section><h2>À propos</h2><p>e-Services administratifs RDC est une maquette de portail pour les démarches en ligne. Ce n’est pas un service officiel.</p></section><section><h2>Accès rapide</h2><ul><li><a href="commandes.html">Commandes</a></li><li><a href="utilisateurs.html">Utilisateurs</a></li><li><a href="gestion.html">Gestion</a></li></ul></section><section><h2>Contact</h2><p>Adresse : [À CONFIRMER]<br>Téléphone : [+243 …]<br>E-mail : [À CONFIRMER]<br>Horaires : [À CONFIRMER]</p></section><section><h2>Informations utiles</h2><p>Paiements simulés. Aucun argent n’est débité. Conditions d’utilisation et politique de confidentialité à rédiger.</p></section></div><p>© 2026 e-Services RDC, démonstration</p></footer>
-<script src="app.js"></script>
-<script>const row=(h,c)=>"<tr>"+c.map((x,i)=>`<td data-l="${h[i]}">${x}</td>`).join("")+"</tr>";c.innerHTML=Object.values(DOCS).map(d=>row(["Document","Pièces","Frais"],[d[0],"Pièce d’identité, "+d[1].toLowerCase(),"[À CONFIRMER]"])).join("");p.innerHTML=all().filter(d=>d.paye).map(d=>row(["Transaction","Demande","Montant"],["SIM-"+esc(d.ref.slice(4)),esc(d.ref),"[MONTANT]"])).join("");j.innerHTML=get("journal",[]).map(x=>row(["Date","Demande","Nouveau statut"],x.map(esc))).join("")||"<tr><td>Aucune action enregistrée.</td></tr>"</script>
-<script src="fx.js"></script>
-</body>
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <title>Gestion | Communet</title>
+        <link href="../bootstrap/bootstrap/css/bootstrap-grid.min.css" rel="stylesheet" />
+        <link href="../bootstrap/responsive-nav.css" rel="stylesheet" />
+        <link href="../style.css" rel="stylesheet" />
+    </head>
+    <body>
+        <header class="site-navbar">
+            <div class="container nav-container"><a class="brand" href="index.html"><img alt="Armoiries de la République démocratique du Congo" src="../images/armoiries-rdc.svg" /><span>Communet</span></a><button aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu" class="nav-toggle" data-bs-target="#menu" data-bs-toggle="collapse" type="button">☰</button>
+                <nav>
+                    <div class="collapse" id="menu">
+                        <ul class="nav-menu">
+                            <li><a href="index.html">Tableau de bord</a></li>
+                            <li><a href="commandes.html">Commandes</a></li>
+                            <li><a href="utilisateurs.html">Utilisateurs</a></li>
+                            <li><a class="active" href="gestion.html">Gestion</a></li>
+                            <li><a href="../utilisateur/connexion.html">Déconnexion</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </header>
+        <main class="container">
+            <h1>Gestion</h1>
+            <h2>Catalogue des documents</h2>
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Document</th>
+                            <th>Pièces</th>
+                            <th>Frais</th>
+                        </tr>
+                    </thead>
+                    <tbody id="c">
+                        <tr>
+                            <td>Attestation de résidence</td>
+                            <td>Pièce d’identité, justificatif de domicile</td>
+                            <td>[À CONFIRMER]</td>
+                        </tr>
+                        <tr>
+                            <td>Acte de naissance</td>
+                            <td>Pièce d’identité, déclaration</td>
+                            <td>[À CONFIRMER]</td>
+                        </tr>
+                        <tr>
+                            <td>Certificat de bonne vie et mœurs</td>
+                            <td>Pièce d’identité, photo</td>
+                            <td>[À CONFIRMER]</td>
+                        </tr>
+                        <tr>
+                            <td>Certificat de nationalité</td>
+                            <td>Pièce d’identité, acte de naissance</td>
+                            <td>[À CONFIRMER]</td>
+                        </tr>
+                        <tr>
+                            <td>Acte de mariage</td>
+                            <td>Pièce d’identité, déclaration des époux</td>
+                            <td>[À CONFIRMER]</td>
+                        </tr>
+                        <tr>
+                            <td>Certificat de célibat</td>
+                            <td>Pièce d’identité, justificatif de domicile</td>
+                            <td>[À CONFIRMER]</td>
+                        </tr>
+                        <tr>
+                            <td>Acte de décès</td>
+                            <td>Pièce d’identité, certificat médical de décès</td>
+                            <td>[À CONFIRMER]</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <h2>Paiements simulés</h2>
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Transaction</th>
+                            <th>Demande</th>
+                            <th>Montant</th>
+                        </tr>
+                    </thead>
+                    <tbody id="p">
+                        <tr>
+                            <td>SIM-000123</td>
+                            <td>DEM-000123</td>
+                            <td>[MONTANT]</td>
+                        </tr>
+                        <tr>
+                            <td>SIM-000118</td>
+                            <td>DEM-000118</td>
+                            <td>[MONTANT]</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <h2>Journal d’activité</h2>
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Demande</th>
+                            <th>Nouveau statut</th>
+                        </tr>
+                    </thead>
+                    <tbody id="j">
+                        <tr>
+                            <td>Aucune action enregistrée.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <h2>Réclamations</h2>
+            <p>Aucune réclamation à traiter.</p>
+            <section>
+                <h2>Tenir le catalogue</h2>
+                <p>Les pièces et les frais publiés doivent correspondre aux règles officielles. Faites confirmer les valeurs manquantes avant publication.</p>
+            </section>
+            <section>
+                <h2>Utiliser le journal</h2>
+                <p>Il aide à retracer les décisions prises sur ce navigateur. Un service réel devra conserver ce journal sur un serveur sécurisé.</p>
+            </section>
+            <section>
+                <h2>Questions fréquentes</h2>
+                <details>
+                    <summary>Pourquoi une commande n’apparaît-elle pas ?</summary>
+                    <p>Seules les demandes payées (en simulation) et enregistrées dans ce navigateur sont listées.</p>
+                </details>
+                <details>
+                    <summary>Quand un motif est-il obligatoire ?</summary>
+                    <p>Pour demander un complément ou rejeter un dossier.</p>
+                </details>
+                <details>
+                    <summary>Les accès sont-ils protégés ?</summary>
+                    <p>Non, cette maquette n’a pas d’authentification réelle.</p>
+                </details>
+            </section>
+        </main>
+        <footer class="container">
+            <div class="row g-3">
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>À propos</h2>
+                    <p>Communet est une maquette de portail pour les démarches en ligne. Ce n’est pas un service officiel.</p>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Accès rapide</h2>
+                    <ul>
+                        <li><a href="commandes.html">Commandes</a></li>
+                        <li><a href="utilisateurs.html">Utilisateurs</a></li>
+                        <li><a href="gestion.html">Gestion</a></li>
+                    </ul>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Contact</h2>
+                    <p>Adresse : [À CONFIRMER]<br />
+                        Téléphone : [+243 …]<br />
+                        E-mail : [À CONFIRMER]<br />
+                        Horaires : [À CONFIRMER]</p>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Informations utiles</h2>
+                    <p>Paiements simulés. Aucun argent n’est débité. Conditions d’utilisation et politique de confidentialité à rédiger.</p>
+                </section>
+            </div>
+            <p>© 2026 Communet, démonstration</p>
+        </footer>
+        <script src="../bootstrap/bootstrap/js/bootstrap.bundle.min.js"></script>
+    </body>
 </html>

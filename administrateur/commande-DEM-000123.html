@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <title>Examen de la commande | Communet</title>
+        <link href="../bootstrap/bootstrap/css/bootstrap-grid.min.css" rel="stylesheet" />
+        <link href="../bootstrap/responsive-nav.css" rel="stylesheet" />
+        <link href="../style.css" rel="stylesheet" />
+    </head>
+    <body>
+        <header class="site-navbar">
+            <div class="container nav-container"><a class="brand" href="index.html"><img alt="Armoiries de la République démocratique du Congo" src="../images/armoiries-rdc.svg" /><span>Communet</span></a><button aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu" class="nav-toggle" data-bs-target="#menu" data-bs-toggle="collapse" type="button">☰</button>
+                <nav>
+                    <div class="collapse" id="menu">
+                        <ul class="nav-menu">
+                            <li><a href="index.html">Tableau de bord</a></li>
+                            <li><a href="commandes.html">Commandes</a></li>
+                            <li><a href="utilisateurs.html">Utilisateurs</a></li>
+                            <li><a href="gestion.html">Gestion</a></li>
+                            <li><a href="../utilisateur/connexion.html">Déconnexion</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </header>
+        <main class="container">
+            <h1 id="h">Commande DEM-000123</h1>
+            <section id="i">
+                <p>Demandeur : [Nom]<br />
+                    Document : Attestation de résidence<br />
+                    Adresse : [Adresse]<br />
+                    Motif : [Motif]<br />
+                    Pièces : identité, justificatif de domicile (aperçu indisponible)</p>
+                <span>À compléter</span>
+            </section>
+            <section>
+                <label>Motif (obligatoire pour retourner ou rejeter)<textarea id="t"></textarea></label>
+                <button disabled="">Transmettre en validation</button>
+                <button disabled="">Mettre à disposition</button>
+                <button disabled="">Demander un complément</button>
+                <button disabled="">Rejeter</button>
+                <p id="m" role="status"></p>
+            </section>
+            <section>
+                <h2>Points de contrôle</h2>
+                <p>Vérifiez que le nom correspond à la pièce d’identité, que la seconde pièce convient au document demandé et que l’ensemble est lisible.</p>
+            </section>
+            <section>
+                <h2>Rédiger un motif utile</h2>
+                <p>Dites ce qui manque et ce que le demandeur doit faire, par exemple renvoyer un justificatif plus récent. Restez précis et courtois.</p>
+            </section>
+            <section>
+                <h2>Questions fréquentes</h2>
+                <details>
+                    <summary>Pourquoi une commande n’apparaît-elle pas ?</summary>
+                    <p>Seules les demandes payées (en simulation) et enregistrées dans ce navigateur sont listées.</p>
+                </details>
+                <details>
+                    <summary>Quand un motif est-il obligatoire ?</summary>
+                    <p>Pour demander un complément ou rejeter un dossier.</p>
+                </details>
+                <details>
+                    <summary>Les accès sont-ils protégés ?</summary>
+                    <p>Non, cette maquette n’a pas d’authentification réelle.</p>
+                </details>
+            </section>
+        </main>
+        <footer class="container">
+            <div class="row g-3">
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>À propos</h2>
+                    <p>Communet est une maquette de portail pour les démarches en ligne. Ce n’est pas un service officiel.</p>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Accès rapide</h2>
+                    <ul>
+                        <li><a href="commandes.html">Commandes</a></li>
+                        <li><a href="utilisateurs.html">Utilisateurs</a></li>
+                        <li><a href="gestion.html">Gestion</a></li>
+                    </ul>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Contact</h2>
+                    <p>Adresse : [À CONFIRMER]<br />
+                        Téléphone : [+243 …]<br />
+                        E-mail : [À CONFIRMER]<br />
+                        Horaires : [À CONFIRMER]</p>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Informations utiles</h2>
+                    <p>Paiements simulés. Aucun argent n’est débité. Conditions d’utilisation et politique de confidentialité à rédiger.</p>
+                </section>
+            </div>
+            <p>© 2026 Communet, démonstration</p>
+        </footer>
+        <script src="../bootstrap/bootstrap/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>

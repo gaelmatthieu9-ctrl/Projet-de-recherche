@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <title>Nouvelle demande | Communet</title>
+        <link href="../bootstrap/bootstrap/css/bootstrap-grid.min.css" rel="stylesheet" />
+        <link href="../bootstrap/responsive-nav.css" rel="stylesheet" />
+        <link href="../style.css" rel="stylesheet" />
+    </head>
+    <body>
+        <header class="site-navbar">
+            <div class="container nav-container"><a class="brand" href="index.html"><img alt="Armoiries de la République démocratique du Congo" src="../images/armoiries-rdc.svg" /><span>Communet</span></a><button aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu" class="nav-toggle" data-bs-target="#menu" data-bs-toggle="collapse" type="button">☰</button>
+                <nav>
+                    <div class="collapse" id="menu">
+                        <ul class="nav-menu">
+                            <li><a href="index.html">Accueil</a></li>
+                            <li><a href="catalogue.html">Documents</a></li>
+                            <li><a href="mes-demandes.html">Mes demandes</a></li>
+                            <li><a href="profil.html">Profil</a></li>
+                            <li><a href="connexion.html">Connexion</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </header>
+        <main class="container">
+            <h1>Nouvelle demande</h1>
+            <p id="t">Certificat de célibat</p>
+            <form action="paiement.html" id="f">
+                <p class="aide">Les champs marqués * sont obligatoires.</p><label>Nom complet<span aria-hidden="true" class="etoile"> *</span><input id="nom" maxlength="150" pattern=".*\S.*\S.*" required="" title="Au moins 2 caractères" type="text" /></label>
+                <label>Adresse de résidence<span aria-hidden="true" class="etoile"> *</span><input id="ad" maxlength="150" pattern=".*\S.*\S.*" required="" title="Au moins 2 caractères" type="text" /></label>
+                <label>Motif de la demande<span aria-hidden="true" class="etoile"> *</span><input id="mo" maxlength="150" pattern=".*\S.*\S.*" required="" title="Au moins 2 caractères" type="text" /></label>
+                <label>Pièce d’identité (PDF, JPG)<span aria-hidden="true" class="etoile"> *</span><input accept=".pdf,.jpg,.jpeg" required="" type="file" /></label>
+                <label><span id="p">Justificatif de domicile</span> (PDF, JPG)<span aria-hidden="true" class="etoile"> *</span><input accept=".pdf,.jpg,.jpeg" required="" type="file" /></label>
+                <p>Taille maximale : [X] Mo</p>
+                <button>Continuer vers le paiement</button>
+            </form>
+            <section>
+                <h2>Remplir le formulaire</h2>
+                <p>Recopiez vos informations exactement comme sur vos documents officiels. Précisez le motif en une phrase simple, par exemple une inscription scolaire ou un dossier d’emploi.</p>
+            </section>
+            <section>
+                <h2>Vos fichiers</h2>
+                <p>Les formats acceptés sont PDF et JPG. Dans cette démonstration, les fichiers restent sur votre appareil et ne sont pas transmis.</p>
+            </section>
+            <section>
+                <h2>Questions fréquentes</h2>
+                <details>
+                    <summary>Puis-je faire une demande depuis mon téléphone ?</summary>
+                    <p>Oui, les pages s’adaptent aux petits écrans.</p>
+                </details>
+                <details>
+                    <summary>Puis-je demander plusieurs documents ?</summary>
+                    <p>Oui, créez une demande distincte pour chacun.</p>
+                </details>
+                <details>
+                    <summary>Que faire si mes informations sont fausses ?</summary>
+                    <p>Signalez-le à l’administration et attendez sa demande de complément avant d’envoyer une nouvelle pièce.</p>
+                </details>
+            </section>
+        </main>
+        <footer class="container">
+            <div class="row g-3">
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>À propos</h2>
+                    <p>Communet est une maquette de portail pour les démarches en ligne. Ce n’est pas un service officiel.</p>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Accès rapide</h2>
+                    <ul>
+                        <li><a href="catalogue.html">Documents</a></li>
+                        <li><a href="mes-demandes.html">Mes demandes</a></li>
+                        <li><a href="profil.html">Profil</a></li>
+                    </ul>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Contact</h2>
+                    <p>Adresse : [À CONFIRMER]<br />
+                        Téléphone : [+243 …]<br />
+                        E-mail : [À CONFIRMER]<br />
+                        Horaires : [À CONFIRMER]</p>
+                </section>
+                <section class="col-12 col-md-6 col-lg-3">
+                    <h2>Informations utiles</h2>
+                    <p>Paiements simulés. Aucun argent n’est débité. Conditions d’utilisation et politique de confidentialité à rédiger.</p>
+                </section>
+            </div>
+            <p>© 2026 Communet, démonstration</p>
+        </footer>
+        <script src="../bootstrap/bootstrap/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
